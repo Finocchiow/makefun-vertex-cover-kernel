@@ -100,6 +100,8 @@ def max_clique_size(comp, cadj):
 
 
 def min_cover(n, edges):
+    # Bitmask adjacency: n <= 40 per the bounty spec, so one Python
+    # int per vertex keeps component walks and clique bounds cheap.
     adj = [0] * n
     forced = 0
     for u, v in edges:
